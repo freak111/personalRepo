@@ -2,145 +2,627 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suno...</title>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Special Wish for Tomorrow ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
+        /* Custom Theme & Fonts */
         :root {
-            --bg-color: #333333;
-            --text-main: #ffffff;
-            --accent-red: #ff4d4d;
-            --bear-brown: #8d6e63;
+            --sky-top: #0b0d1f;
+            --sky-mid: #1a153a;
+            --sky-bot: #2b1d42;
+            --gold: #ffd97d;
+            --rose: #ff8fa3;
+            --cream: #fff8f0;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            background-color: var(--bg-color);
+            background: linear-gradient(160deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bot) 100%);
+            color: var(--cream);
             font-family: 'Quicksand', sans-serif;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: var(--text-main);
-            overflow: hidden;
-        }
-
-        .card {
-            text-align: center;
-            max-width: 400px;
-            padding: 20px;
-        }
-
-        /* --- TEXT STYLES --- */
-        .header {
-            color: var(--accent-red);
-            font-size: 2.5rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-
-        .subheader {
-            font-size: 1.5rem;
-            font-weight: 500;
-            margin-bottom: 40px;
-            opacity: 0.9;
-        }
-
-        /* --- VISUAL ELEMENTS --- */
-        .illustration-container {
+            min-height: 100vh;
+            overflow-x: hidden;
             position: relative;
-            font-size: 120px; /* Base size for emojis */
-            margin-bottom: 40px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
         }
 
-        .bear {
-            position: relative;
-            z-index: 2;
-            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+        .font-script {
+            font-family: 'Great Vibes', cursive;
         }
 
-        .ladder {
-            position: absolute;
-            font-size: 80px;
-            right: 40px;
-            bottom: -10px;
-            z-index: 1;
-            transform: rotate(5deg);
-            animation: wobble 3s infinite ease-in-out;
+        .font-poem {
+            font-family: 'Lora', serif;
         }
 
-        .like-overlay {
-            position: absolute;
-            z-index: 3;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(5px);
-            padding: 5px 15px;
-            border-radius: 50px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 1rem;
-            font-weight: 700;
-            border: 1px solid rgba(255,255,255,0.2);
-            animation: pulse 2s infinite;
+        /* Background Star Canvas */
+        #sky-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
         }
 
-        .footer-text {
-            font-size: 1.6rem;
-            font-weight: 700;
-            line-height: 1.4;
-            padding: 0 20px;
+        /* Ambient Glowing Orbs */
+        .nebula {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 0;
+            animation: drift 18s ease-in-out infinite alternate;
         }
 
-        /* --- ANIMATIONS --- */
-        @keyframes wobble {
-            0%, 100% { transform: rotate(5deg); }
-            50% { transform: rotate(10deg); }
+        .nebula-1 {
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, #ff8fa3, transparent);
+            top: -80px;
+            left: -80px;
         }
 
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
+        .nebula-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #ffd97d, transparent);
+            bottom: -100px;
+            right: -100px;
+            animation-delay: -6s;
         }
 
-        /* --- MOBILE OPTIMIZATION --- */
-        @media (max-width: 480px) {
-            .header { font-size: 2rem; }
-            .subheader { font-size: 1.2rem; }
-            .footer-text { font-size: 1.3rem; }
-            .illustration-container { font-size: 100px; }
-            .ladder { font-size: 130px; right: 60px; }
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 30px) scale(1.12); }
         }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 217, 125, 0.22);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 0 25px rgba(255, 143, 163, 0.06);
+        }
+
+        /* Crescent Moon Glow */
+        .moon-glow {
+            filter: drop-shadow(0 0 25px rgba(255, 217, 125, 0.65));
+            animation: floatMoon 5s ease-in-out infinite;
+        }
+
+        @keyframes floatMoon {
+            0%, 100% { transform: translateY(0px) rotate(-6deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+
+        /* Text Shimmer */
+        .gold-shimmer {
+            background: linear-gradient(90deg, #ffd97d, #fff8f0, #ff8fa3, #ffd97d);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 6s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 250% center; }
+        }
+
+        /* Soft Pulse */
+        .soft-pulse {
+            animation: softPulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.04); opacity: 1; }
+        }
+
+        /* Poem Line Reveal */
+        .poem-line {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .poem-line.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Candle Flame */
+        .flame {
+            transform-origin: bottom center;
+            animation: flicker 0.9s ease-in-out infinite alternate;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .flame.out {
+            opacity: 0;
+            transform: scale(0.2) translateY(-10px);
+            pointer-events: none;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); }
+            50% { transform: scale(1.08, 0.95) rotate(2deg); }
+            100% { transform: scale(0.95, 1.06) rotate(-1deg); }
+        }
+
+        /* Intro Curtain */
+        #intro-screen {
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        #intro-screen.hidden-curtain {
+            opacity: 0;
+            transform: scale(1.06);
+            pointer-events: none;
+        }
+
+        /* Tap Burst Particle */
+        .tap-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            font-size: 1.2rem;
+            animation: burstOut 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes burstOut {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.4);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(var(--rot));
+            }
+        }
+
+        /* Sound Button */
+        .sound-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 217, 125, 0.28);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0b0d1f; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 217, 125, 0.35); border-radius: 10px; }
     </style>
 </head>
-<body>
+<body class="selection:bg-pink-400/30 selection:text-white">
 
-    <div class="card">
-        <h1 class="header">"SUNO"</h1>
-        <p class="subheader">apke dil me utarna hai</p>
+    <!-- Background Nebula Glows -->
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
 
-        <div class="illustration-container">
-           
-            <div class="bear">🧸</div>
-            <div class="ladder">🪜</div>
+    <!-- Animated Starry Sky Canvas -->
+    <canvas id="sky-canvas"></canvas>
+
+    <!-- Sound Toggle (Polite Audio Option) -->
+    <button id="sound-toggle" aria-label="Toggle chime sound" class="sound-btn fixed top-4 right-4 z-40 rounded-full px-3.5 py-2 text-xs sm:text-sm text-amber-100 flex items-center gap-1.5 hover:bg-white/15 transition">
+        <span id="sound-icon">🔔</span>
+        <span id="sound-label">Chimes On</span>
+    </button>
+
+    <!-- ========================================== -->
+    <!-- 1. OPENING STARRY CURTAIN / INTRO          -->
+    <!-- ========================================== -->
+    <section id="intro-screen" class="fixed inset-0 z-30 flex flex-col items-center justify-center px-6 text-center bg-gradient-to-b from-[#0b0d1f]/95 via-[#1a153a]/95 to-[#2b1d42]/95">
+        <!-- Glowing Crescent Moon SVG -->
+        <div class="moon-glow mb-6 cursor-pointer" onclick="openSky()">
+            <svg width="110" height="110" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M84 72C79 74.5 73.2 76 67 76C45.5 76 28 58.5 28 37C28 29.8 30 23 33.4 17.2C20.5 24.4 11.8 38.2 11.8 54C11.8 77.2 30.6 96 53.8 96C67.4 96 79.5 89.5 87.2 79.5C86.1 76.9 85.1 74.4 84 72Z" fill="url(#moonGrad)"/>
+                <circle cx="84" cy="30" r="3" fill="#fff8f0"/>
+                <circle cx="96" cy="48" r="2" fill="#ffd97d"/>
+                <circle cx="68" cy="22" r="1.8" fill="#ff8fa3"/>
+                <defs>
+                    <linearGradient id="moonGrad" x1="12" y1="18" x2="88" y2="96" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#fff8f0"/>
+                        <stop offset="0.55" stop-color="#ffd97d"/>
+                        <stop offset="1" stop-color="#ff8fa3"/>
+                    </linearGradient>
+                </defs>
+            </svg>
         </div>
 
-        <p class="footer-text">
-            Sirhi thik hai ke<br>
-            sidha kud jau 🙈
+        <h1 class="font-script text-4xl sm:text-6xl md:text-7xl gold-shimmer mb-3">
+            A Special Wish for Tomorrow
+        </h1>
+        <p class="text-sm sm:text-base text-amber-100/80 max-w-md mb-8 tracking-wide">
+            The night sky has been keeping a little secret just for you ✨
         </p>
-    </div>
 
+        <!-- Countdown to Midnight -->
+        <div id="countdown-box" class="glass-card rounded-2xl px-5 py-3.5 mb-8 flex items-center gap-4 sm:gap-6">
+            <div class="text-center">
+                <div id="cd-hours" class="text-xl sm:text-2xl font-semibold text-amber-200">00</div>
+                <div class="text-[10px] uppercase tracking-widest text-white/60">Hrs</div>
+            </div>
+            <span class="text-amber-200/50">:</span>
+            <div class="text-center">
+                <div id="cd-mins" class="text-xl sm:text-2xl font-semibold text-amber-200">00</div>
+                <div class="text-[10px] uppercase tracking-widest text-white/60">Min</div>
+            </div>
+            <span class="text-amber-200/50">:</span>
+            <div class="text-center">
+                <div id="cd-secs" class="text-xl sm:text-2xl font-semibold text-amber-200">00</div>
+                <div class="text-[10px] uppercase tracking-widest text-white/60">Sec</div>
+            </div>
+        </div>
+
+        <!-- Celebrate Now / Open Sky Button -->
+        <button onclick="openSky()" class="soft-pulse rounded-full px-8 py-3.5 bg-gradient-to-r from-[#ff8fa3] via-[#ffb3c1] to-[#ffd97d] text-[#1a153a] font-semibold text-sm sm:text-base shadow-[0_0_30px_rgba(255,143,163,0.45)] hover:shadow-[0_0_40px_rgba(255,217,125,0.7)] transition transform active:scale-95">
+            Celebrate Now ✨
+        </button>
+        <p class="mt-4 text-xs uppercase tracking-[0.22em] text-amber-200/60">
+            Tap to open your sky
+        </p>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- MAIN EXPERIENCE                            -->
+    <!-- ========================================== -->
+    <main id="main-content" class="relative z-10 max-w-2xl mx-auto px-5 sm:px-8 py-16 sm:py-24 flex flex-col items-center gap-14 sm:gap-20 opacity-0 transition-opacity duration-1000">
+
+        <!-- Header -->
+        <header class="text-center">
+            <div class="inline-flex items-center gap-2 rounded-full border border-amber-200/25 bg-white/5 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-amber-200/90 mb-4">
+                <span>🌙</span> For My Favourite Girl
+            </div>
+            <h2 class="font-script text-5xl sm:text-6xl gold-shimmer drop-shadow-sm">
+                Written in the Stars
+            </h2>
+            <p class="mt-2 text-xs sm:text-sm text-white/60">
+                (Tap anywhere on the sky to make little sparks ✨)
+            </p>
+        </header>
+
+        <!-- 2. POEM REVEAL: STANZA 1 -->
+        <section class="w-full glass-card rounded-3xl p-7 sm:p-10 text-center relative overflow-hidden">
+            <div class="text-amber-200/70 text-lg mb-3">✦</div>
+            <div class="font-poem italic text-lg sm:text-2xl leading-relaxed sm:leading-loose text-amber-50 space-y-2">
+                <p class="poem-line">Today is special, the stars shine bright,</p>
+                <p class="poem-line">Someone amazing was born tonight.</p>
+                <p class="poem-line">A little crazy, a little sweet,</p>
+                <p class="poem-line">The cutest person I'll ever meet!</p>
+            </div>
+            <div class="mt-6 h-[1px] w-24 mx-auto bg-gradient-to-r from-transparent via-amber-200/50 to-transparent"></div>
+        </section>
+
+        <!-- 2. POEM REVEAL: STANZA 2 -->
+        <section class="w-full glass-card rounded-3xl p-7 sm:p-10 text-center relative overflow-hidden">
+            <div class="text-pink-300/80 text-lg mb-3">♥</div>
+            <div class="font-poem italic text-lg sm:text-2xl leading-relaxed sm:leading-loose text-amber-50 space-y-2">
+                <p class="poem-line">May your days be happy, your dreams come true,</p>
+                <p class="poem-line">And may life bring lots of smiles to you.</p>
+                <p class="poem-line text-amber-200 font-semibold not-italic sm:text-2xl pt-2">Happy Birthday, my favourite girl,</p>
+                <p class="poem-line text-pink-200 font-semibold">You're my little piece of happiness in this world! ❤️</p>
+            </div>
+            <div class="mt-6 h-[1px] w-24 mx-auto bg-gradient-to-r from-transparent via-pink-300/50 to-transparent"></div>
+        </section>
+
+        <!-- 3. INTERACTIVE "MAKE A WISH" MOMENT -->
+        <section class="w-full glass-card rounded-3xl p-7 sm:p-10 text-center flex flex-col items-center">
+            <h3 class="font-script text-4xl sm:text-5xl text-amber-200 mb-2">
+                Make a Wish
+            </h3>
+            <p class="text-sm sm:text-base text-white/75 mb-6 max-w-md">
+                Close your eyes, make a sweet birthday wish, and tap the button below to blow out the candles.
+            </p>
+
+            <!-- Cute Glowing Birthday Cake SVG -->
+            <div class="relative mb-7 select-none">
+                <svg id="cake-svg" width="180" height="160" viewBox="0 0 180 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Glow under cake -->
+                    <ellipse cx="90" cy="142" rx="68" ry="10" fill="rgba(255, 217, 125, 0.2)"/>
+                    <!-- Cake Plate -->
+                    <rect x="28" y="132" width="124" height="10" rx="5" fill="#e9d8fd" fill-opacity="0.35"/>
+                    <!-- Bottom Tier -->
+                    <rect x="40" y="96" width="100" height="36" rx="10" fill="url(#tierBot)"/>
+                    <!-- Frosting Drip Bottom -->
+                    <path d="M40 106 Q50 116 60 106 T80 106 T100 106 T120 106 T140 106 V98 H40 Z" fill="#fff8f0" fill-opacity="0.88"/>
+                    <!-- Top Tier -->
+                    <rect x="56" y="64" width="68" height="34" rx="9" fill="url(#tierTop)"/>
+                    <!-- Frosting Drip Top -->
+                    <path d="M56 73 Q64 81 73 73 T90 73 T107 73 T124 73 V66 H56 Z" fill="#fff8f0" fill-opacity="0.92"/>
+                    <!-- Candles -->
+                    <rect x="70" y="42" width="6" height="23" rx="3" fill="#ffd97d"/>
+                    <rect x="87" y="38" width="6" height="27" rx="3" fill="#ff8fa3"/>
+                    <rect x="104" y="42" width="6" height="23" rx="3" fill="#ffd97d"/>
+                    <!-- Flames -->
+                    <g id="candle-flames">
+                        <path class="flame" d="M73 25 C77 31 77 38 73 41 C69 38 69 31 73 25 Z" fill="#ffd97d"/>
+                        <path class="flame" d="M90 21 C94 27 94 34 90 37 C86 34 86 27 90 21 Z" fill="#ffbe0b"/>
+                        <path class="flame" d="M107 25 C111 31 111 38 107 41 C103 38 103 31 107 25 Z" fill="#ffd97d"/>
+                    </g>
+                    <!-- Tiny decorative hearts/stars -->
+                    <circle cx="65" cy="118" r="2.5" fill="#ffd97d"/>
+                    <circle cx="90" cy="120" r="3" fill="#ff8fa3"/>
+                    <circle cx="115" cy="118" r="2.5" fill="#ffd97d"/>
+                    <defs>
+                        <linearGradient id="tierBot" x1="40" y1="96" x2="140" y2="132" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#ff8fa3"/>
+                            <stop offset="1" stop-color="#c9184a"/>
+                        </linearGradient>
+                        <linearGradient id="tierTop" x1="56" y1="64" x2="124" y2="98" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#ffb3c1"/>
+                            <stop offset="1" stop-color="#ff758f"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <button id="wish-btn" onclick="makeWish()" class="rounded-full px-7 py-3.5 bg-gradient-to-r from-[#ffd97d] to-[#ff8fa3] text-[#1a153a] font-semibold text-sm sm:text-base shadow-[0_0_25px_rgba(255,217,125,0.4)] hover:scale-105 transition transform active:scale-95">
+                Make a Wish & Blow Out Candles 🕯️
+            </button>
+
+            <!-- Final Birthday Banner (Hidden until clicked) -->
+            <div id="final-banner" class="hidden mt-8 w-full rounded-2xl border border-pink-300/40 bg-gradient-to-r from-pink-500/20 via-amber-400/15 to-pink-500/20 p-5 sm:p-6">
+                <div class="font-script text-3xl sm:text-5xl gold-shimmer mb-2">
+                    Happy Birthday, My Favourite Girl! ❤️
+                </div>
+                <p class="text-sm sm:text-base text-amber-100/90">
+                    May every single wish you just made come true tonight and always ✨
+                </p>
+            </div>
+        </section>
+
+        <footer class="text-center text-xs text-white/45 pb-4">
+            Made with all my heart for you 🌙
+        </footer>
+    </main>
+
+    <script>
+        /* ==========================================
+           AUDIO (Subtle Web Audio API Chime)
+        ========================================== */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        document.getElementById('sound-toggle').addEventListener('click', (e) => {
+            e.stopPropagation();
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔔' : '🔕';
+            document.getElementById('sound-label').textContent = soundEnabled ? 'Chimes On' : 'Muted';
+        });
+
+        function playChime(notes = [523.25, 659.25, 783.99, 1046.5]) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const now = audioCtx.currentTime;
+                notes.forEach((freq, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+                    gain.gain.setValueAtTime(0.001, now + i * 0.14);
+                    gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.14 + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 1.2);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + i * 0.14);
+                    osc.stop(now + i * 0.14 + 1.25);
+                });
+            } catch (err) {
+                // Gracefully ignore audio errors
+            }
+        }
+
+        /* ==========================================
+           COUNTDOWN TO MIDNIGHT
+        ========================================== */
+        function updateCountdown() {
+            const now = new Date();
+            const midnight = new Date();
+            midnight.setHours(24, 0, 0, 0);
+            const diff = Math.max(0, midnight - now);
+
+            const hrs = Math.floor(diff / (1000 * 60 * 60));
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('cd-hours').textContent = String(hrs).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        /* ==========================================
+           OPEN SKY & REVEAL POEM
+        ========================================== */
+        let skyOpened = false;
+
+        function openSky() {
+            if (skyOpened) return;
+            skyOpened = true;
+            playChime([523.25, 659.25, 783.99]);
+
+            const intro = document.getElementById('intro-screen');
+            intro.classList.add('hidden-curtain');
+
+            const main = document.getElementById('main-content');
+            main.classList.remove('opacity-0');
+
+            // Staggered star-by-star poem line reveal
+            const lines = document.querySelectorAll('.poem-line');
+            lines.forEach((line, idx) => {
+                setTimeout(() => {
+                    line.classList.add('visible');
+                }, 550 + idx * 520);
+            });
+        }
+
+        /* ==========================================
+           MAKE A WISH CELEBRATION
+        ========================================== */
+        let wished = false;
+
+        function makeWish() {
+            const flames = document.querySelectorAll('.flame');
+            flames.forEach(f => f.classList.add('out'));
+
+            const banner = document.getElementById('final-banner');
+            banner.classList.remove('hidden');
+
+            const btn = document.getElementById('wish-btn');
+            btn.textContent = 'Wish Made! ✨ Send More Hearts';
+
+            playChime([587.33, 739.99, 880.0, 1174.66]);
+
+            // Celebration burst of stars & hearts
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2;
+            for (let i = 0; i < 36; i++) {
+                setTimeout(() => {
+                    createBurst(
+                        cx + (Math.random() - 0.5) * 260,
+                        cy + (Math.random() - 0.5) * 180,
+                        true
+                    );
+                }, i * 35);
+            }
+            wished = true;
+        }
+
+        /* ==========================================
+           CLICK/TAP SPARKLE BURSTS
+        ========================================== */
+        const symbols = ['✨', '⭐', '💖', '💕', '✦'];
+
+        function createBurst(x, y, isCelebration = false) {
+            const count = isCelebration ? 2 : 7;
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'tap-particle';
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 35 + Math.random() * (isCelebration ? 140 : 65);
+                el.style.left = `${x}px`;
+                el.style.top = `${y}px`;
+                el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                el.style.setProperty('--ty', `${Math.sin(angle) * dist - (isCelebration ? 40 : 10)}px`);
+                el.style.setProperty('--rot', `${(Math.random() - 0.5) * 90}deg`);
+                el.style.color = i % 2 === 0 ? '#ffd97d' : '#ff8fa3';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1100);
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('button')) return;
+            createBurst(e.clientX, e.clientY);
+        });
+
+        /* ==========================================
+           STARRY CANVAS WITH SHOOTING STARS
+        ========================================== */
+        const canvas = document.getElementById('sky-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        let shootingStars = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            const count = Math.min(160, Math.floor((canvas.width * canvas.height) / 9000));
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 1.6 + 0.4,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.018 + 0.004,
+                    dir: Math.random() > 0.5 ? 1 : -1,
+                    color: Math.random() > 0.85 ? '#ffd97d' : (Math.random() > 0.85 ? '#ffb3c1' : '#fff8f0')
+                });
+            }
+        }
+
+        function spawnShootingStar() {
+            if (Math.random() < 0.015 && shootingStars.length < 2) {
+                shootingStars.push({
+                    x: Math.random() * canvas.width * 0.8,
+                    y: Math.random() * canvas.height * 0.4,
+                    len: 70 + Math.random() * 80,
+                    speed: 7 + Math.random() * 5,
+                    alpha: 1
+                });
+            }
+        }
+
+        function animateSky() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw twinkling stars
+            stars.forEach(s => {
+                s.alpha += s.speed * s.dir;
+                if (s.alpha >= 1 || s.alpha <= 0.15) s.dir *= -1;
+                ctx.globalAlpha = Math.max(0, Math.min(1, s.alpha));
+                ctx.fillStyle = s.color;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Draw shooting stars
+            spawnShootingStar();
+            shootingStars.forEach((ss, idx) => {
+                ctx.globalAlpha = ss.alpha;
+                const grad = ctx.createLinearGradient(ss.x, ss.y, ss.x - ss.len, ss.y - ss.len * 0.45);
+                grad.addColorStop(0, '#fff8f0');
+                grad.addColorStop(0.5, '#ffd97d');
+                grad.addColorStop(1, 'transparent');
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(ss.x, ss.y);
+                ctx.lineTo(ss.x - ss.len, ss.y - ss.len * 0.45);
+                ctx.stroke();
+
+                ss.x += ss.speed;
+                ss.y += ss.speed * 0.45;
+                ss.alpha -= 0.014;
+                if (ss.alpha <= 0) shootingStars.splice(idx, 1);
+            });
+
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(animateSky);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            resizeCanvas();
+            animateSky();
+        };
+    </script>
 </body>
 </html>
